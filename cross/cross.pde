@@ -7,11 +7,18 @@ void setup(){//setup
   size (400,400);
   player = new Player();
   cars=new ArrayList<Car>();//Actually create an empty list of cars
-  cars.add(new Car(60,112,2));//Create a car(1), then add it to the list
+  cars.add(new Car(60,112,2));//Lane 1-Car 1, then add it to the list
                               //new Car(60, 112, 2)-- creates a new car based on the Car class.
                               //cars.add(...)-- adds this new car to the list.
-cars.add(new Car(260,200,-2));//Create a car(2), then add it to the list
-cars.add(new Car(120,287,3));//Create a car(3), then add it to the list
+cars.add(new Car(310,112,2));//Lane 1-Car 2
+cars.add(new Car(185,112,2));//Lane 1-Car 3
+cars.add(new Car(260,200,-2));//Lane 2-Car 1
+cars.add(new Car(370,200,-2));//Lane 2-Car 3
+cars.add(new Car(50,200,-2));//Lane 2-Car 2
+cars.add(new Car(120,287,3));//Lane 3-Car 1
+cars.add(new Car(340,287,3));//Lane 3-Car 2
+
+
 }//setup
 void draw(){//draw
   background(186,216,176);
