@@ -1,10 +1,17 @@
 
 Player player;
+ArrayList<Car> cars;//Declare a variable called cars to hold a list of cars.
 
 
 void setup(){//setup
   size (400,400);
   player = new Player();
+  cars=new ArrayList<Car>();//Actually create an empty list of cars
+  cars.add(new Car(60,112,2));//Create a car(1), then add it to the list
+                              //new Car(60, 112, 2)-- creates a new car based on the Car class.
+                              //cars.add(...)-- adds this new car to the list.
+cars.add(new Car(260,200,-2));//Create a car(2), then add it to the list
+cars.add(new Car(120,287,3));//Create a car(3), then add it to the list
 }//setup
 void draw(){//draw
   background(186,216,176);
@@ -20,6 +27,13 @@ for(int x=10;x<400;x+=55)//Starting from X=10Carry on painting right up to the e
 for(int x=10;x<400;x+=55) //Starting from X=10Carry on painting right up to the edge of the canvas.
                           //Move 55 pixels to the right each time. 
   rect(x,245,32,4);
-player.update();
-player.display();
+// Update and display all cars
+for(int i=0; i<cars.size(); i++){
+Car car= cars.get(i);//Retrieve the current car from the cars list, then give it a temporary name car
+car.update();//Update the location of this vehicle.
+car.display();//Draw this car.
+}
+// Update and display all cars
+player.update();//Update the location of this player.
+player.display();//Draw this player.
 }//draw

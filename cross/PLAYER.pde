@@ -33,19 +33,19 @@ void movement() {// void movement
 
 void update(){//update
 movement();
-velocity.add(acceleration);//Add the acceleration to the velocity
+//Add the acceleration to the velocity
 position.add(velocity);//Apply velocity to the position so that the character actually moves.
 
 position.x=constrain(position.x,6,394);//Restrict coordinates to prevent characters from running off the canvas
 position.y=constrain(position.y,16,388);//Restrict coordinates to prevent characters from running off the canvas
 }//update
 
-void display() {
+void display() {//display
 // Head
 fill(245,203,165);  
 ellipse(position.x,position.y-10,12,12);
 //body
 fill(83,168,138);
 rect(position.x-5,position.y-4,10,16);
-}
-}//class 
+}//display
+ }//class
