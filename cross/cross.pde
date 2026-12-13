@@ -43,4 +43,11 @@ car.display();//Draw this car.
 // Update and display all cars
 player.update();//Update the location of this player.
 player.display();//Draw this player.
+
+for(int i=0;i<cars.size();i++){ //for
+Car car=cars.get(i);//Retrieve the car with the number i from the list of cars; let’s call it ‘car’ for now.
+car.update();
+car.display();
+
+}//for
 }//draw
