@@ -47,5 +47,13 @@ ellipse(position.x,position.y-10,12,12);
 //body
 fill(83,168,138);
 rect(position.x-5,position.y-4,10,16);
+
+//Legs
+stroke(52,114,90);
+strokeWeight(2);
+line(position.x-2,position.y+12,position.x-4,position.y+18);//Left leg
+line(position.x+2,position.y+12,position.x+4,position.y+18);//Right leg
+noStroke();
+
 }//display
  }//class

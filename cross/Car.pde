@@ -28,5 +28,12 @@ fill (234,162,103);
 rect(position.x-25,position.y-12,50,24);//position refers to the centre position of the car
                                         //The width is 50, so half of that is 25.
                                         //The height is 24, so half of that is 12.
+fill(190,225,240);//Window color
+rect(position.x-10,position.y-8,20,16);//Car window
+fill(40);//Black wheels
+rect(position.x-18,position.y-15,10,4);//Top left wheel
+rect(position.x+8,position.y-15,10,4);//Top right wheel
+rect(position.x-18,position.y+11,10,4);//Bottom left wheel
+rect(position.x+8,position.y+11,10,4);//Bottom right wheel
 }//display
 }//

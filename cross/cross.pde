@@ -1,7 +1,18 @@
 
+
+/////////////////////////////////////////////////////
+// How to Play:                                    //
+// 1. Use the arrow keys to move the player.       //
+// 2. Avoid the cars while crossing the road.      //
+// 3. Reach the top of the screen to win.          //
+// 4. Hitting a car will cause the player to lose. //
+// 5. Press R to restart the game.                 //
+/////////////////////////////////////////////////////
+
 Player player;
 ArrayList<Car> cars;//Declare a variable called cars to hold a list of cars.
 int redTime=0;//How long the red effect lasts
+boolean gameOver=false;//Check if the game has ended
 
 void setup(){//setup
   size (400,400);
@@ -41,8 +52,22 @@ car.update();//Update the location of this vehicle.
 car.display();//Draw this car.
 }
 
-player.update();//Update and display the player.
+if(gameOver==false){
+  player.update();
+}
 player.display();//Draw this player.
+
+//Check if the player has reached the finish area.
+
+
+
+//Show the win message when the player reaches the finish area.
+if(player.position.y<=55){
+  fill(0);
+  textSize(28);
+  text("YOU WIN!",125,40);
+}
+
 // Update and display all cars
 for(int i=0;i<cars.size();i++){ //for
                                 //Use a separate loop to check collisions without moving the cars again.
@@ -63,8 +88,9 @@ if(player.position.y>car.position.y-24&&player.position.y<car.position.y+28){//i
 //and the player's y is < the car's center y + 28,
 
 //Only start a new red effect when the previous effect has finished.
-if(redTime==0){//if1
+if(redTime==0&&gameOver==false){
   redTime=60;//Keep the red effect for 60 frames
+gameOver=true;//Stop the player after collision
 
 //Return the player to the starting position after a collision.
 player.position.x=200;//Return to starting x
@@ -80,9 +106,21 @@ if(redTime>0){//if4
 fill(255,0,0,100);//Semi transparent red
     noStroke();
     rect(0,0,400,400);//Red screen when collision happens
+    fill(255);//White text
+textSize(28);
+text("YOU LOSE!",125,200);//Show lose message
 //Reduce the timer once per frame so the effect can disappear.
 redTime=redTime-1;//Reduce the timer by 1 each frame
 }//if4
 
 
 }//draw
+
+void keyPressed(){//Restart
+  if(key=='r'||key=='R'){
+    player.position.x=200;
+    player.position.y=365;
+    redTime=0;
+gameOver=false;//Allow the player to move again
+  }
+}
